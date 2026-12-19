@@ -25,7 +25,7 @@ az network vnet subnet show -g "$RG" --vnet-name "$VNET" -n GatewaySubnet -o non
 echo "2/5 IP publique Standard"
 az network public-ip create -g "$RG" -n "$PIP" -l "$LOC" --sku Standard --allocation-method Static -o none
 
-echo "3/5 Passerelle VpnGw1AZ (30 à 45 min, ne ferme pas le terminal)"
+echo "3/5 Passerelle VpnGw1AZ (25 à 35 min, ne ferme pas le terminal)"
 az network vnet-gateway create -g "$RG" -n "$GW" -l "$LOC" --vnet "$VNET" --public-ip-addresses "$PIP" \
   --gateway-type Vpn --vpn-type RouteBased --sku VpnGw1AZ --vpn-gateway-generation Generation1 -o none
 
