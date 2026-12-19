@@ -12,11 +12,11 @@ Ce document répartit le travail de la maquette (voir [TOPOLOGIE.md](../proposit
 | **1. Réseau GNS3** | Gabriel et Nicolas | ★★★ difficile | Élevée | Travaillent avec Ernest (réseau et pare-feu sont liés) |
 | **2. Pare-feu et Azure** | Ernest (en plus du pilotage) | ★★★ difficile | Élevée | Travaille avec Gabriel et Nicolas |
 | **3. Serveurs Windows** | Matthieu | ★★☆ moyen | Moyenne |  fournit l'AD aux rôles 2 et 4 |
-| **4. Services et supervision** |  | ★★☆ moyen, le plus guidé | Moyenne |
+| **4. Services et supervision** | Rayan | ★★☆ moyen, le plus guidé | Moyenne | Travaille avec Matthieu (AD) |
 
 Comment choisir :
 - **Rôle 1** : la personne la plus à l'aise en réseau (VLAN, routage, Cisco).
-- **Rôle 2** : quelqu'un de curieux et patient. C'est la brique la plus délicate (tunnel IPsec, NAT, Azure). Ernest ne fait pas la technique, il suit seulement le coût Azure pour le budget.
+- **Rôle 2** : quelqu'un de curieux et patient. C'est la brique la plus délicate (tunnel IPsec, NAT, Azure). Ernest la porte en plus du pilotage.
 - **Rôle 3** : quelqu'un qui connaît Windows Server, ou qui veut l'apprendre (c'est le cœur du métier d'ASR).
 - **Rôle 4 : Rayan.** C'est la brique la plus guidée : des logiciels avec des procédures d'installation officielles pas à pas, peu de dépendances au début.
 
@@ -108,7 +108,7 @@ Les pfSense des sites (VLAN, DHCP, règles, VPN entre sites) et toute la partie 
 2. Vérifier le routage entre VLAN : un VPCS du VLAN 10 doit pinguer la passerelle du VLAN 20.
 3. Monter le **tunnel IPsec Lille ↔ Paris**, puis vérifier qu'un VPCS de Paris pingue un VPCS de Lille.
 4. Écrire les **règles de pare-feu** minimales (utilisateurs → serveurs sur les ports utiles, le reste bloqué) et les documenter : elles serviront à la partie 3.
-5. **Azure** : créer le compte Azure for Students, le groupe de ressources `RG-SAP-MAQUETTE` en France Central, **poser une alerte budget**, puis créer le VNet 10.100.0.0/16, la VM-AZ01 et le point d'entrée VPN (TOPOLOGIE.md, étape 6).
+5. **Azure** : créer le compte Azure for Students, le groupe de ressources `rg-sap-maquette` (Sweden Central : France Central est interdite sur Azure for Students), **poser une alerte budget**, puis créer le VNet 10.100.0.0/16, la VM-AZ01 et le point d'entrée VPN (TOPOLOGIE.md, étape 6).
 6. Monter le **tunnel Lille ↔ Azure**, lancé par pfSense. Si ça ne monte pas après une demi-journée, passer au plan B WireGuard sans attendre.
 7. Arrêter les VM Azure et supprimer la passerelle VPN entre deux séances de travail, pour ne pas consommer le crédit.
 
@@ -179,7 +179,7 @@ Les services Linux : GLPI (parc et tickets ITIL), Zabbix (supervision), les sauv
 6. Ajouter les VPCS (IMP-LILLE 10.1.40.10, PC-PARIS) et vérifier qu'ils apparaissent dans Zabbix (ping ICMP).
 7. Facultatif, si le crédit Azure le permet : envoyer une sauvegarde vers Azure Blob Storage.
 
-### Pour bien démarrer (Voldemort)
+### Pour bien démarrer (Rayan)
 - **Ordre à suivre** : Debian d'abord, puis GLPI, puis Zabbix. Ne passe à l'étape suivante que quand la précédente marche.
 - **Suis les procédures officielles** : la documentation d'installation de GLPI, et la page *Download* de zabbix.com, où tu choisis ta version de Debian et le site te donne les commandes exactes à copier.
 - **Paquets de base pour GLPI** sur Debian :
@@ -224,7 +224,7 @@ Ce qu'il faut retenir : **les rôles 3 et 4 n'attendent pas** le réseau pour co
 | Moment | Ernest (chef de projet) | Gabriel et Nicolas : 1. Réseau | Ernest : 2. Pare-feu / Azure | Matthieu : 3. Windows | Rayan : 4. Services |
 |---|---|---|---|---|---|
 | **Avant la semaine** | Rôles, RACI, tableau de suivi, choix du PC maquette | Installer GNS3 + GNS3 VM | Créer le compte Azure et l'alerte budget | Télécharger les ISO Windows | Télécharger l'ISO Debian, installer une Debian d'essai avec son parrain |
-| **J1** | Lancement, point du soir (dont Voldemort) | Squelette GNS3 + R-FAI | pfSense Lille et Paris (WAN, VLAN) | SRV-AD01 en local (AD, DNS) | SRV-GLPI en local (GLPI) |
+| **J1** | Lancement, point du soir (dont Rayan) | Squelette GNS3 + R-FAI | pfSense Lille et Paris (WAN, VLAN) | SRV-AD01 en local (AD, DNS) | SRV-GLPI en local (GLPI) |
 | **J2** | Suivi, début du PowerPoint | Switchs, VLAN, export du projet | DHCP, règles, tunnel Lille ↔ Paris | OU, utilisateurs, GPO | Zabbix en local |
 | **J3** | Assemblage sur le PC maquette avec tous | Assemblage, câblage final | Tunnel Azure (plan B si besoin) | Import des VM, PC-LILLE joint au domaine | Import, agents, supervision (avec le parrain) |
 | **J4** | Checklist de tests, répétition de la démo | Corrections | Finir Azure, mesurer le coût | Entra Connect + MFA | Sauvegarde + test de restauration |
@@ -258,7 +258,7 @@ R = réalise, A = valide (responsable final), C = consulté, I = informé.
 | Le crédit Azure est épuisé | Moyenne | Moyen | Alerte budget, arrêt des VM, suppression de la passerelle après chaque séance |
 | Versions GNS3 client / GNS3 VM différentes | Moyenne | Moyen | Même version partout, vérifiée avant la semaine |
 | Une brique n'est pas prête le jour de la démo | Moyenne | Élevé | Captures d'écran et vidéo de secours faites dès J4 |
-| Voldemort bloqué sur une étape | Moyenne | Moyen | Parrain (Matthieu) à appeler après 1 h de blocage, point du soir avec Ernest, priorités définies (GLPI d'abord) |
+| Rayan bloqué sur une étape | Moyenne | Moyen | Parrain (Matthieu) à appeler après 1 h de blocage, point du soir avec Ernest, priorités définies (GLPI d'abord) |
 | Membre absent | Faible | Moyen | Chaque rôle documente ses étapes au fil de l'eau (configurations sur GitHub) |
 
 ## Règles de travail en équipe

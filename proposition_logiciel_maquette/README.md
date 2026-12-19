@@ -77,12 +77,12 @@ Point clé : **Packet Tracer ne peut pas parler à Azure.** Pour montrer un vrai
 ### Quel compte
 - **Azure for Students** : environ 100 $ de crédit, sans carte bancaire, avec l'adresse mail de l'école. Renouvelable chaque année tant que tu es étudiant. C'est le choix logique.
 - **Compte gratuit Azure** : crédit plus élevé mais valable seulement 30 jours, et carte bancaire demandée. Plus des services gratuits pendant 12 mois (dont une petite VM B1s).
-- Région conseillée : **France Central** (Azure est certifié HDS en France, ce qui sert ton argumentaire).
+- Région : **France Central** pour la cible (certifiée HDS). Pour la maquette, l'abonnement Azure for Students n'autorise que 5 régions et pas France Central : la maquette est en **Sweden Central** (voir [la fiche Azure](../partie2/azure/README.md)).
 
 ### Quoi déployer pour simuler l'hybride (du moins cher au plus cher)
 1. **Entra ID** (gratuit, fourni avec l'abonnement) : créer des utilisateurs et des groupes, activer le MFA.
 2. **Synchroniser l'AD de la maquette** : un Windows Server en VM chez toi (AD DS), puis Entra Connect ou Entra Cloud Sync vers ton tenant. Ça passe par Internet, pas besoin de VPN. C'est la démo hybride la plus parlante et elle ne coûte rien.
-3. **Un réseau virtuel (VNet) + une VM B1s** (Linux), qui joue un serveur « hébergé HDS ».
+3. **Un réseau virtuel (VNet) + une petite VM Linux** (B2ats_v2 dans notre cas, la B1s n'étant pas proposée dans nos régions), qui joue un serveur « hébergé HDS ».
 4. **Le lien site à site** entre ta maquette et Azure, deux façons :
    - **Azure VPN Gateway** : la vraie solution Microsoft, mais facturée à l'heure même quand elle ne sert pas. Le plus petit modèle reste cher sur 100 $ de crédit, et sa création prend 30 à 45 minutes. À créer seulement pour la démo, puis à supprimer.
    - **Moins cher : un pfSense/OPNsense ou un Linux strongSwan/WireGuard dans une petite VM Azure**, relié au pfSense de ta maquette. Même démonstration de tunnel IPsec, pour quelques euros.
