@@ -193,6 +193,49 @@ Les captures du dossier `captures/` sont des **sorties réelles de l'Azure CLI**
 | 09 | [Coût et crédit](captures/09-cout-credit.png) | Consommé par service, crédit restant |
 | 10 | [État final](captures/10-etat-final.png) | Après la séance, plus rien de payant ne tourne |
 
+
+### Les captures
+
+**01. Régions autorisées** : Pourquoi on est en Sweden Central
+
+![Régions autorisées](captures/01-policy-regions.png)
+
+**02. VNet et sous-réseaux** : 10.100.0.0/16, snet-serveurs, GatewaySubnet, pas de sortie Internet
+
+![VNet et sous-réseaux](captures/02-vnet.png)
+
+**03. Règles du NSG** : Moindre privilège
+
+![Règles du NSG](captures/03-nsg.png)
+
+**04. vm-az01** : Taille, IP 10.100.1.4, aucune IP publique
+
+![vm-az01](captures/04-vm.png)
+
+**05. Vérification dans la VM** : Page de test OK, Internet sortant bloqué
+
+![Vérification dans la VM](captures/05-vm-verif.png)
+
+**06. Passerelle VPN** : VpnGw1AZ créée et opérationnelle
+
+![Passerelle VPN](captures/06-vpngw.png)
+
+**07. Site local Lille** : Préfixes 10.1.0.0/16 et 10.2.0.0/16
+
+![Site local Lille](captures/07-lng.png)
+
+**08. Connexion et stratégie IPsec** : IKEv2, AES256, SHA256, DH14, PFS2048
+
+![Connexion et stratégie IPsec](captures/08-connexion-ipsec.png)
+
+**09. Coût et crédit** : Consommé par service, crédit restant
+
+![Coût et crédit](captures/09-cout-credit.png)
+
+**10. État final** : Après la séance, plus rien de payant ne tourne
+
+![État final](captures/10-etat-final.png)
+
 **À ajouter le jour du test** (le portail et pfSense ne peuvent être capturés qu'à ce moment-là) : les vérifications 1 à 7 ci-dessus, plus *Cost Management → Analyse des coûts* filtré sur `rg-sap-maquette` pour la soutenance.
 
 ## Coûts Azure (pour le document de gestion)
