@@ -38,7 +38,7 @@ Règle simple : **10.[numéro du site].[numéro du VLAN].0/24**, avec la passere
 | Lien R-FAI ↔ Lille | 100.64.1.0/30 | | R-FAI .1, pfSense-LILLE .2 |
 | Lien R-FAI ↔ Paris | 100.64.2.0/30 | | R-FAI .1, pfSense-PARIS .2 |
 | Azure – VNet | 10.100.0.0/16 | | |
-| Azure – sous-réseau des VM | 10.100.1.0/24 | | VM-AZ01 10.100.1.4 |
+| Azure – sous-réseau des VM (`snet-serveurs`) | 10.100.1.0/24 | | VM-AZ01 10.100.1.4 |
 | Azure – GatewaySubnet | 10.100.255.0/27 | | Passerelle VPN (si utilisée) |
 
 Les adresses 100.64.x.x sont une plage réservée aux opérateurs : elles « jouent » les IP publiques des sites sans entrer en conflit avec ton réseau.
@@ -96,8 +96,10 @@ Les deux sites se voient alors à travers R-FAI, et sortent sur Internet par le 
 3. **SRV-GLPI** : adresse fixe 10.1.20.20, installation de GLPI (parc et tickets) et de Zabbix (supervision des pfSense et des serveurs).
 
 ### 6. Brancher Azure
-1. Avec ton compte **Azure for Students**, crée un *groupe de ressources* `RG-SAP-MAQUETTE` en **France Central**, et mets tout dedans pour pouvoir tout supprimer d'un coup.
-2. Crée le **VNet** 10.100.0.0/16 avec un sous-réseau 10.100.1.0/24, puis une **VM Linux B1s** (VM-AZ01).
+> **Réalisé** : voir [la fiche Azure](../partie2/azure/README.md) (ressources réelles, paramètres IPsec, NSG, coûts, scripts). France Central est interdite sur Azure for Students : la maquette est en **Sweden Central**, groupe `rg-sap-maquette`.
+
+1. Avec ton compte **Azure for Students**, crée un *groupe de ressources* `rg-sap-maquette` dans une région autorisée par ton abonnement (ici **Sweden Central**), et mets tout dedans pour pouvoir tout supprimer d'un coup.
+2. Crée le **VNet** 10.100.0.0/16 avec un sous-réseau 10.100.1.0/24, puis une **petite VM Linux** (VM-AZ01, Standard_B2ats_v2 : la B1s n'est pas proposée dans nos régions).
 3. Crée le point d'entrée VPN. Choisis l'une des deux solutions :
    - **Azure VPN Gateway** : ajoute le *GatewaySubnet* 10.100.255.0/27 et la passerelle (sa création prend 30 à 45 min). Crée un *Local network gateway* avec l'IP publique de ta box et les réseaux 10.1.0.0/16 et 10.2.0.0/16, puis une *Connexion* IPsec avec une clé partagée.
    - **Solution moins chère** : une deuxième petite VM Linux (strongSwan ou WireGuard) ou pfSense dans le VNet, qui sert de point d'arrivée du tunnel.
@@ -123,4 +125,4 @@ Les deux sites se voient alors à travers R-FAI, et sortent sur Internet par le 
 
 ## Après la démo
 
-Dans Azure, **supprime le groupe de ressources** `RG-SAP-MAQUETTE`. La passerelle VPN et les IP publiques se paient à l'heure, même quand on ne s'en sert pas.
+Dans Azure, **supprime le groupe de ressources** `rg-sap-maquette`. La passerelle VPN et les IP publiques se paient à l'heure, même quand on ne s'en sert pas.

@@ -108,7 +108,7 @@ Les pfSense des sites (VLAN, DHCP, règles, VPN entre sites) et toute la partie 
 2. Vérifier le routage entre VLAN : un VPCS du VLAN 10 doit pinguer la passerelle du VLAN 20.
 3. Monter le **tunnel IPsec Lille ↔ Paris**, puis vérifier qu'un VPCS de Paris pingue un VPCS de Lille.
 4. Écrire les **règles de pare-feu** minimales (utilisateurs → serveurs sur les ports utiles, le reste bloqué) et les documenter : elles serviront à la partie 3.
-5. **Azure** : créer le compte Azure for Students, le groupe de ressources `RG-SAP-MAQUETTE` en France Central, **poser une alerte budget**, puis créer le VNet 10.100.0.0/16, la VM-AZ01 et le point d'entrée VPN (TOPOLOGIE.md, étape 6).
+5. **Azure** : créer le compte Azure for Students, le groupe de ressources `rg-sap-maquette` (Sweden Central : France Central est interdite sur Azure for Students), **poser une alerte budget**, puis créer le VNet 10.100.0.0/16, la VM-AZ01 et le point d'entrée VPN (TOPOLOGIE.md, étape 6).
 6. Monter le **tunnel Lille ↔ Azure**, lancé par pfSense. Si ça ne monte pas après une demi-journée, passer au plan B WireGuard sans attendre.
 7. Arrêter les VM Azure et supprimer la passerelle VPN entre deux séances de travail, pour ne pas consommer le crédit.
 

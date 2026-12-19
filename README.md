@@ -40,6 +40,8 @@ Une **architecture hybride** : les données de santé et les applications critiq
 │   ├── schema_infrastructure.drawio   schéma modifiable (diagrams.net)
 │   ├── budget_partie1.xlsx            budget avec hypothèses modifiables
 │   └── couts_options/                 coûts théoriques des 3 options (A, B, C)
+├── partie2/
+│   └── azure/                         fiche Azure : réseau, VM, NSG, tunnel IPsec, coûts, captures, scripts
 └── proposition_logiciel_maquette/
     ├── README.md                      logiciels de maquette et test Azure (à choisir en groupe)
     ├── TOPOLOGIE.md                   topologie GNS3 + VM + Azure, adressage, pas-à-pas
