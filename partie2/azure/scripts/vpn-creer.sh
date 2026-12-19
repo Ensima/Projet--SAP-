@@ -14,7 +14,8 @@ LNG="lng-lille"
 CONN="cn-lille-azure"
 SITE_PREFIXES="10.1.0.0/16 10.2.0.0/16"   # Lille + Paris (Paris passe par Lille)
 
-BOX_IP="${1:?Donne l'IP publique de la box : ./vpn-creer.sh 1.2.3.4}"
+if [ $# -lt 1 ]; then echo "Usage : ./vpn-creer.sh <IP publique de la box>"; exit 1; fi
+BOX_IP="$1"
 read -r -s -p "Clé partagée IPsec (collée depuis KeePassXC) : " PSK; echo
 [ ${#PSK} -ge 20 ] || { echo "Clé trop courte (20 caractères minimum)"; exit 1; }
 
